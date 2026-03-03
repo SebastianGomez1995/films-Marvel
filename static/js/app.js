@@ -35,7 +35,6 @@ document.addEventListener("DOMContentLoaded", function () {
 
                     document.getElementById("btnGuardar").innerText = "Actualizar";
 
-                    // Forzar apertura del modal si no abre por data-attributes
                     let modal = bootstrap.Modal.getOrCreateInstance(document.getElementById("miModal"));
                     modal.show();
                 });
@@ -87,6 +86,7 @@ document.addEventListener("DOMContentLoaded", function () {
                         if (modalInstance) modalInstance.hide();
 
                         alert(document.getElementById("id").value ? "¡Actualizado!" : "¡Guardado!");
+                         
                         cargarPeliculas(1);
                     } else {
                         alert("Error: " + data.message);
@@ -163,6 +163,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
 
                         alert(idValue ? "¡Película actualizada!" : "¡Película agregada!");
+                        
 
 
                         cargarPeliculas(1);
@@ -171,7 +172,6 @@ document.addEventListener("DOMContentLoaded", function () {
                     }
                 })
                 .catch(error => {
-                    console.error("Error en Fetch:", error);
                     alert("No se pudo conectar con el servidor.");
                 });
         }

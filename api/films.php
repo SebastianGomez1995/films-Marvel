@@ -61,7 +61,6 @@ $peliculas = $stmt->fetchAll(PDO::FETCH_ASSOC);
             </button>
         </td>
         <td>
-
             <button class="btn btn-success btnEditar" data-id="<?= $data['id']; ?>">
                 <i class="bi bi-pencil"></i>
             </button>

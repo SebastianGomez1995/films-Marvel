@@ -7,11 +7,10 @@
         <div class="modal-body">
             <form id="formPelicula">
                 <div class="mb-3">
-                    <label class="form-label">Id</label>
-                    <input type="number" placeholder="Automático" name="id" id="id" class="form-control" readonly>
+                    <input type="hidden" placeholder="Automático" name="id" id="id" class="form-control" readonly>
                 </div>
                 <div class="mb-3">
-                    <label class="form-label">Título</label>
+                    <label class="form-label">Título *</label>
                     <input type="text" id="title" name="title" class="form-control" required>
                 </div>
                 <div class="mb-3">
@@ -37,8 +36,9 @@
                 <button type="button" class="btn btn-primary" id="btnGuardar">
                     Guardar
                 </button>
+                
             </form>
-
+            <p class="form-label">casillas marcadas con * son obligatorias</p>
         </div>
         <div class="modal-footer">
             <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cerrar</button>
