@@ -1,5 +1,8 @@
+
 <?php
+session_start();
 require_once "../config/connection.php";
+$is_logged = isset($_SESSION['user_id']);
 
 $registros_por_pagina = 10;
 
@@ -56,19 +59,26 @@ $peliculas = $stmt->fetchAll(PDO::FETCH_ASSOC);
         <td><?= $data['duration']; ?> min</td>
         <td><?= $data['date_']; ?></td>
         <td>
-            <button class="btn btn-warning btn-detalle" data-id="<?= $data['id']; ?>">
+            <button class="btn btn-warning btn-detalle" data-id="<?= $data['id']; ?>" title="Ver detalles">
                 <i class="bi bi-eye-fill"></i>
             </button>
         </td>
         <td>
-            <button class="btn btn-success btnEditar" data-id="<?= $data['id']; ?>">
-                <i class="bi bi-pencil"></i>
-            </button>
+            <div class="btn-group" role="group">
+                <button class="btn btn-outline-success btnEditar" data-id="<?= $data['id']; ?>">
+                    <i class="bi bi-pencil"></i>
+                </button>
 
-            <button class="btn btn-danger btnEliminar" data-id="<?= $data['id']; ?>">
-                <i class="bi bi-trash"></i>
-            </button>
+                <?php if ($is_logged): ?>
+                    <button class="btn btn-outline-primary btnVista" data-id="<?= $data['id']; ?>" title="Marcar como vista">
+                        <i class="bi bi-check2-circle"></i>
+                    </button>
+                <?php endif; ?>
 
+                <button class="btn btn-outline-danger btnEliminar" data-id="<?= $data['id']; ?>">
+                    <i class="bi bi-trash"></i>
+                </button>
+            </div>
         </td>
     </tr>
 <?php endforeach; ?>
@@ -78,10 +88,6 @@ $peliculas = $stmt->fetchAll(PDO::FETCH_ASSOC);
         <td colspan="5" class="text-center">No se encontraron resultados</td>
     </tr>
 <?php endif; ?>
-
-</tbody>
-
-</table>
 
 <nav>
     <ul class="pagination justify-content-center">
